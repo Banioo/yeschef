@@ -56,7 +56,7 @@ let lights = [];
 
 function resize() {
   const r = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  const dpr = Math.min(Math.max(window.devicePixelRatio || 1, 1), 2); // při oddálení (lupa pod 100 %) nechat ostré rozlišení
   canvas.width = r.width * dpr;
   canvas.height = r.height * dpr;
   ctx.setTransform(dpr, 0, 0, dpr, 0, 0);

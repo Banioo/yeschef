@@ -1143,3 +1143,55 @@ html, body { overscroll-behavior-y: none; }
 @media (max-width: 1000px), (pointer: coarse) {
   .bg-anim, .hero-glow { display: none !important; }
 }
+
+/* ===== O nás: Náš tým ===== */
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; gap: 24px; }
+.member {
+  display: grid; justify-items: center; text-align: center; gap: 8px; align-content: start;
+  padding: 32px 24px; border-radius: var(--r);
+  background: var(--char); border: 1px solid var(--line);
+}
+.member-foto {
+  position: relative; width: 144px; height: 144px; border-radius: 50%; overflow: hidden;
+  border: 3px solid var(--gold); margin-bottom: 8px;
+  display: grid; place-items: center;
+  background: radial-gradient(circle at 30% 30%, rgba(198,149,61,.35), transparent 65%), #2e2b28;
+}
+.member-foto span { font-size: 2.5rem; font-weight: 800; color: var(--gold-hi); letter-spacing: .02em; }
+.member-foto::after { content: ""; position: absolute; inset: 0; background: var(--foto, none) center / cover no-repeat; }
+.member h3 { font-size: 1.25rem; }
+.member-role { font-size: .75rem; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold-text, #D4A44E); }
+.member-quote { font-family: var(--script); font-style: italic; font-weight: 600; font-size: 1.25rem; line-height: 1.4; color: var(--gold-hi); margin-top: 8px; }
+@media (max-width: 640px) { .team { grid-template-columns: 1fr; } .member { padding: 24px 20px; } }
+
+/* Náš tým: větší fotky */
+.team { grid-template-columns: repeat(auto-fit, minmax(260px, 340px)); }
+.member-foto { width: 200px; height: 200px; border-width: 4px; }
+.member-foto span { font-size: 3.25rem; }
+@media (max-width: 640px) { .member-foto { width: 180px; height: 180px; } }
+
+/* Náš tým: fotky jako portrét (obdélník), protože fotky jsou do pasu */
+.team { grid-template-columns: repeat(auto-fit, minmax(200px, 240px)); gap: 20px; }
+.member { padding: 12px 12px 24px; }
+.member-foto {
+  width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: calc(var(--r) - 12px);
+  border: 0; margin-bottom: 12px;
+}
+.member-foto::after { background-position: center top; }
+.member-foto span { font-size: 3rem; }
+@media (max-width: 640px) {
+  .team { grid-template-columns: repeat(2, 1fr); gap: 12px; }
+  .member { padding: 8px 8px 16px; }
+  .member-foto { width: 100%; height: auto; }
+  .member h3 { font-size: 1rem; }
+  .member-role { font-size: .75rem; letter-spacing: .08em; }
+  .member-quote { font-size: 1rem; }
+}
+/* 5 členů v jedné řadě na počítači */
+@media (min-width: 1001px) { .team { grid-template-columns: repeat(5, minmax(0, 1fr)); } }
+@media (min-width: 641px) and (max-width: 1000px) { .team { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+/* Náš tým: role i citát se vejdou, kartičky stejně vysoké */
+.member { grid-template-rows: auto auto auto 1fr; }
+.member-role { line-height: 1.5; }
+.member-quote { font-size: 1.125rem; align-self: start; }
+.pcard-logo img[src$="airbnb.webp"] { height: 40px; }
