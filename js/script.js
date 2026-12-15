@@ -543,3 +543,31 @@ document.querySelectorAll('[data-yt]').forEach(box => {
     history.replaceState(null, '', location.pathname + location.search);
   }
 })();
+
+// ===== Tlačítko „Kopírovat e-mail“ (Kontakt) =====
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  const popis = btn.querySelector('span'), puvodni = popis.textContent;
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    let ok = false;
+    try { await navigator.clipboard.writeText(text); ok = true; }
+    catch (e) {
+      // záloha pro starší prohlížeče
+      const t = document.createElement('textarea'); t.value = text; t.setAttribute('readonly', '');
+      t.style.position = 'fixed'; t.style.opacity = '0'; document.body.appendChild(t); t.select();
+      try { ok = document.execCommand('copy'); } catch (e2) {}
+      t.remove();
+    }
+    popis.textContent = ok ? 'Zkopírováno ✓' : text;
+    btn.classList.toggle('is-done', ok);
+    setTimeout(() => { popis.textContent = puvodni; btn.classList.remove('is-done'); }, 2000);
+  });
+});
+
+// ===== Datum ve formuláři: na iPhonu je prázdné políčko bez textu – doplníme nápovědu =====
+document.querySelectorAll('.field input[type="date"]').forEach(inp => {
+  inp.dataset.placeholder = 'Vyberte datum';
+  const stav = () => inp.classList.toggle('is-empty', !inp.value);
+  inp.addEventListener('input', stav); inp.addEventListener('change', stav); inp.addEventListener('blur', stav);
+  stav();
+});

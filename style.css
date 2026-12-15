@@ -1377,3 +1377,62 @@ body::after {
 .field input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; }
 .field input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; cursor: pointer; }
 .field input, .field select { min-height: 48px; } /* všechna políčka stejně vysoká (8pt) */
+
+/* Kontakt – ikonky na kartách */
+.contact-ico { width: 48px; height: 48px; border-radius: 14px; display: grid; place-items: center; margin-bottom: 8px;
+  background: rgba(198,149,61,.14); color: var(--gold-hi); transition: background .3s, color .3s, transform .3s; }
+.contact-ico svg { width: 24px; height: 24px; }
+a.contact-card:hover .contact-ico { background: var(--gold); color: var(--night); transform: rotate(-6deg); }
+
+/* Kontakt – e-mail: klik otevře poštu, tlačítko zkopíruje adresu */
+.contact-mail { color: var(--cream); text-decoration: none; }
+.contact-mail:hover { color: var(--gold-hi); }
+.copy-btn { justify-self: start; margin-top: 8px; display: inline-flex; align-items: center; gap: 8px;
+  padding: 8px 16px; border-radius: 999px; cursor: pointer; font: 700 .8125rem var(--font);
+  color: var(--gold-hi); background: rgba(198,149,61,.12); border: 1px solid rgba(198,149,61,.45);
+  transition: background .2s, color .2s, border-color .2s; }
+.copy-btn svg { width: 16px; height: 16px; }
+.copy-btn:hover { background: rgba(198,149,61,.24); }
+.copy-btn:active { transform: scale(.97); }
+.copy-btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.copy-btn.is-done { background: var(--gold); color: var(--night); border-color: var(--gold); }
+
+/* ===== Patička – právní odkazy ===== */
+.foot-legal { display: flex; flex-wrap: wrap; gap: 8px 24px; align-items: center; }
+.foot-legal a { color: var(--muted); text-decoration: none; }
+.foot-legal a:hover { color: var(--gold-hi); }
+.foot-legal span a { color: var(--gold-text); }
+
+/* Formulář – souhlas */
+.form-consent { grid-column: 1 / -1; margin: 0; font-size: .8125rem; color: var(--muted); }
+.form-consent a { color: var(--gold-hi); }
+
+/* ===== Právní stránky (Ochrana osobních údajů, Firemní údaje) ===== */
+.page-hero-legal { min-height: 0; padding-bottom: 48px; }
+.legal-in { max-width: 820px; }
+.legal h2 { margin: 40px 0 16px; font-size: 1.375rem; color: var(--cream); }
+.legal h2:first-of-type { margin-top: 0; }
+.legal p, .legal li { color: #D6CFC3; line-height: 1.7; }
+.legal p { margin: 0 0 16px; }
+.legal ul { margin: 0 0 16px; padding-left: 24px; display: grid; gap: 8px; }
+.legal li::marker { color: var(--gold); }
+.legal a { color: var(--gold-hi); }
+.legal strong { color: var(--cream); }
+.legal-date { font-size: .875rem; color: var(--muted) !important; margin-bottom: 32px !important; }
+.legal-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--gap); margin-bottom: 32px; }
+.legal-card { padding: var(--pad); border-radius: var(--r); background: var(--char); border: 1px solid var(--line); min-width: 0; }
+.legal-card h2 { margin: 0 0 16px !important; font-size: 1.125rem; color: var(--gold-hi); }
+.legal-dl { margin: 0; display: grid; }
+.legal-dl > div { display: grid; grid-template-columns: 112px minmax(0, 1fr); gap: 16px; padding: 12px 0; border-top: 1px dashed rgba(243,237,227,.12); }
+.legal-dl dt { color: var(--muted); font-size: .875rem; }
+.legal-dl dd { margin: 0; color: var(--cream); font-weight: 600; overflow-wrap: anywhere; }
+.legal-note { color: var(--muted) !important; }
+@media (max-width: 760px) { .legal-grid { grid-template-columns: 1fr; } .legal-dl > div { grid-template-columns: 96px minmax(0, 1fr); gap: 12px; } }
+
+/* iPhone (Safari i Chrome) – datum: pojistka proti přetékání + text, když je políčko prázdné */
+.field input[type="date"] { box-sizing: border-box; inline-size: 100%; max-inline-size: 100%; overflow: hidden; }
+.field input[type="date"]::-webkit-date-and-time-value { margin: 0; padding: 0; }
+@supports (-webkit-touch-callout: none) { /* jen iPhone/iPad */
+  .field input[type="date"].is-empty::before { content: attr(data-placeholder); color: #9A9388; }
+  .field input[type="date"].is-empty:focus::before { content: ""; }
+}

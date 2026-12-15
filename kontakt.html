@@ -9,7 +9,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,600&family=Alex+Brush&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=2">
 </head>
 <body data-pozadi="kontakt">
 <header class="top" id="top">
@@ -51,31 +51,38 @@
   <section class="section">
     <div class="wrap contact-grid">
       <div class="contact-card">
+        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
         <span class="contact-label">E-mail</span>
-        <strong class="contact-value">yeschef.cz@gmail.com</strong>
+        <a class="contact-value contact-mail" href="mailto:yeschef.cz@gmail.com">yeschef.cz@gmail.com</a>
+        <button class="copy-btn" type="button" data-copy="yeschef.cz@gmail.com"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15V5a2 2 0 0 1 2-2h10"/></svg><span>Kopírovat e-mail</span></button>
         <p>Nejrychlejší cesta k&nbsp;nabídce. Odpovídáme písemně.</p>
       </div>
       <a class="contact-card" href="https://www.instagram.com/yeschef_czech/" target="_blank" rel="noopener">
+        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></span>
         <span class="contact-label">Instagram</span>
         <strong class="contact-value">@yeschef_czech</strong>
         <p>Fotky z&nbsp;akcí a&nbsp;novinky.</p>
       </a>
       <a class="contact-card" href="https://www.facebook.com/YesChef.Czech/" target="_blank" rel="noopener">
+        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21h2.9z"/></svg></span>
         <span class="contact-label">Facebook</span>
         <strong class="contact-value">YesChef Czech</strong>
         <p>Napište nám zprávu.</p>
       </a>
       <a class="contact-card" href="https://www.youtube.com/@yeschefczech7193" target="_blank" rel="noopener">
+        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path fill="currentColor" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></span>
         <span class="contact-label">YouTube</span>
         <strong class="contact-value">YesChef Czech</strong>
         <p>Videa a&nbsp;recepty.</p>
       </a>
       <div class="contact-card">
+        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
         <span class="contact-label">Kde působíme</span>
         <strong class="contact-value">ČR i&nbsp;zahraničí</strong>
         <p>Přijedeme za vámi na místo akce.</p>
       </div>
       <div class="contact-card">
+        <span class="contact-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg></span>
         <span class="contact-label">Fakturační údaje</span>
         <strong class="contact-value">Michael Veselý</strong>
         <p>Makotřasy 177, 273&nbsp;54 Makotřasy<br>IČO: 19955774<br>Zapsán v&nbsp;živnostenském rejstříku (Magistrát města Kladna)</p>
@@ -115,10 +122,10 @@
   </div>
   <div class="wrap foot-bottom">
     <p>© <span id="year">2026</span> YesChef · Michael Veselý · Makotřasy 177, 273&nbsp;54 Makotřasy · IČO: 19955774<br>Podnikatel zapsaný v&nbsp;živnostenském rejstříku, Magistrát města Kladna</p>
-    <p>Web: <a href="https://dchweby.cz" target="_blank" rel="noopener">D.CH Weby od Davida</a></p>
+    <p class="foot-legal"><a href="ochrana-osobnich-udaju">Ochrana osobních údajů</a><a href="kontaktni-udaje">Kontaktní a&nbsp;firemní údaje</a><span>Web: <a href="https://dchweby.cz" target="_blank" rel="noopener">D.CH Weby od Davida</a></span></p>
   </div>
 </footer>
 
-<script src="js/script.js"></script>
+<script src="js/script.js?v=2"></script>
 </body>
 </html>
