@@ -1364,3 +1364,16 @@ body::after {
 .chip .al-ico { width: 24px; height: 24px; flex: none; display: grid; place-items: center; color: var(--gold-hi); }
 .chip .al-ico svg { width: 22px; height: 22px; }
 .chip input:checked + span .al-ico { color: var(--night); }
+
+/* Datum na iPhonu: stejná šířka a výška jako ostatní políčka + zlatá ikonka kalendáře */
+.field input[type="date"] {
+  -webkit-appearance: none; appearance: none;
+  display: block; width: 100%; max-width: 100%; min-width: 0;
+  min-height: 48px; line-height: 1.4; text-align: left;
+  padding-right: 44px;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23E2B970' stroke-width='1.8' stroke-linecap='round'%3E%3Crect x='3.5' y='5' width='17' height='15.5' rx='3'/%3E%3Cpath d='M3.5 10h17M8 3v4M16 3v4'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 20px;
+}
+.field input[type="date"]::-webkit-date-and-time-value { text-align: left; min-height: 1.4em; }
+.field input[type="date"]::-webkit-calendar-picker-indicator { opacity: 0; cursor: pointer; }
+.field input, .field select { min-height: 48px; } /* všechna políčka stejně vysoká (8pt) */
