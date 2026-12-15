@@ -1120,7 +1120,7 @@ body::after {
   .form { backdrop-filter: none; }
   .bg-texture, .bg-anim { transform: translateZ(0); }
 }
-html, body { overscroll-behavior-y: none; }
+/* overscroll-behavior: none vypnulo na mobilu „stáhnout dolů = obnovit“ – proto odstraněno */
 
 /* Pozadí má pevnou výšku obrazovky – když se na iPhonu schová lišta Safari,
    nic se neroztahuje a animace neposkočí */
@@ -1195,3 +1195,4 @@ html, body { overscroll-behavior-y: none; }
 .member-role { line-height: 1.5; }
 .member-quote { font-size: 1.125rem; align-self: start; }
 .pcard-logo img[src$="airbnb.webp"] { height: 40px; }
+.card-img[style*="svatby.jpg"]::after { background-position: center 35%; } /* svatební fotka je na výšku – ukázat oblouk i novomanžele */

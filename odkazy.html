@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>YesChef – odkazy</title>
+<meta name="description" content="Všechny odkazy na catering YesChef na jednom místě: web, poptávka, e-mail a sociální sítě.">
+<meta property="og:title" content="YesChef – catering šéfkuchaře Michaela Veselého">
+<meta property="og:description" content="Svatby, firemní akce, soukromé oslavy a kuchařské tábory.">
+<meta property="og:image" content="img/logo.png">
+<link rel="icon" type="image/png" href="img/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Cormorant+Garamond:ital,wght@1,600&display=swap">
+<style>
+/* Stránka „odkazy“ pro Instagram/Facebook bio – barvy a písma jako celý web YesChef */
+:root {
+  --night: #161514; --char: #262423; --char-2: #2f2c2a;
+  --gold: #C6953D; --gold-hi: #E2B970; --gold-text: #D4A44E;
+  --cream: #EFE6D3; --muted: #ADA597; --line: rgba(243,237,227,.12);
+  --font: "Plus Jakarta Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  --script: "Cormorant Garamond", Georgia, serif;
+  --r: 20px;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { min-height: 100%; }
+body {
+  margin: 0; min-height: 100vh; color: var(--cream); font-family: var(--font); line-height: 1.5;
+  background:
+    radial-gradient(ellipse 70% 45% at 50% 0%, rgba(198,149,61,.22), transparent 70%),
+    radial-gradient(circle at 0% 100%, rgba(142,101,38,.25), transparent 45%),
+    var(--night);
+  -webkit-font-smoothing: antialiased;
+}
+/* Michaelova textura + jemná zlatá mřížka teček */
+body::before {
+  content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none;
+  background:
+    radial-gradient(rgba(198,149,61,.18) 1px, transparent 1.4px) 0 0 / 22px 22px,
+    url("img/pozadi.webp") center / cover;
+  opacity: .55;
+}
+.page {
+  max-width: 460px; margin: 0 auto;
+  padding: max(24px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) max(32px, env(safe-area-inset-bottom)) max(16px, env(safe-area-inset-left));
+  display: flex; flex-direction: column; align-items: center;
+}
+
+/* Horní lišta */
+.bar { width: 100%; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; }
+.bar img { height: 40px; width: auto; display: block; }
+.share {
+  display: inline-flex; align-items: center; gap: 8px; cursor: pointer;
+  font: 600 .875rem var(--font); color: var(--cream);
+  background: rgba(38,36,35,.7); border: 1px solid rgba(198,149,61,.45);
+  padding: 9px 16px; border-radius: 999px; transition: background .2s, border-color .2s;
+}
+.share:hover { background: var(--char-2); border-color: var(--gold); }
+.share svg { width: 16px; height: 16px; }
+
+/* Profil */
+.avatar { position: relative; width: 116px; height: 116px; margin-bottom: 16px; }
+.avatar > img:first-child {
+  width: 100%; height: 100%; border-radius: 50%; object-fit: contain; padding: 4px;
+  border: 3px solid var(--gold); box-shadow: 0 0 0 6px rgba(198,149,61,.15), 0 14px 34px rgba(0,0,0,.5);
+  background: radial-gradient(circle at 50% 40%, #2f2c2a, var(--night));
+}
+.badge {
+  position: absolute; right: -4px; bottom: -2px; width: 40px; height: 40px; border-radius: 50%;
+  background: var(--night); border: 2px solid var(--gold); padding: 3px;
+}
+.badge img { width: 100%; height: 100%; object-fit: contain; display: block; }
+h1 { margin: 0; font-size: 1.625rem; font-weight: 800; letter-spacing: -.01em; }
+.sub { margin: 2px 0 0; font-family: var(--script); font-style: italic; font-weight: 600; font-size: 1.25rem; color: var(--gold-hi); }
+.bio { margin: 10px 0 0; max-width: 34ch; text-align: center; color: var(--muted); font-size: .9375rem; text-wrap: balance; }
+.status {
+  margin: 16px 0 28px; display: inline-flex; align-items: center; gap: 8px;
+  font-size: .8125rem; font-weight: 700; padding: 7px 14px; border-radius: 999px;
+  background: rgba(38,36,35,.8); border: 1px solid var(--line);
+}
+.status i { width: 8px; height: 8px; border-radius: 50%; background: var(--gold); box-shadow: 0 0 0 0 rgba(198,149,61,.6); animation: pulse 2.2s infinite; }
+@keyframes pulse { 70% { box-shadow: 0 0 0 8px rgba(198,149,61,0); } 100% { box-shadow: 0 0 0 0 rgba(198,149,61,0); } }
+
+/* Odkazy */
+.links { width: 100%; display: grid; gap: 12px; }
+.link {
+  display: flex; align-items: center; gap: 14px; padding: 12px 18px 12px 12px;
+  border-radius: var(--r); text-decoration: none; color: var(--cream);
+  background: rgba(38,36,35,.86); border: 1px solid var(--line);
+  box-shadow: 0 6px 18px rgba(0,0,0,.25);
+  transition: transform .2s ease, border-color .2s, background .2s;
+}
+.link:hover, .link:focus-visible { transform: translateY(-2px); border-color: rgba(198,149,61,.6); background: var(--char-2); }
+.link:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 3px; }
+.ico {
+  flex: none; width: 44px; height: 44px; border-radius: calc(var(--r) - 8px);
+  display: grid; place-items: center; background: rgba(198,149,61,.12); color: var(--gold-hi);
+}
+.ico svg { width: 20px; height: 20px; }
+.txt { flex: 1; min-width: 0; display: grid; }
+.txt strong { font-size: 1rem; font-weight: 700; }
+.txt span { font-size: .8125rem; color: var(--muted); overflow-wrap: anywhere; }
+.go { flex: none; width: 20px; height: 20px; color: var(--gold-text); transition: transform .2s; }
+.link:hover .go { transform: translateX(3px); }
+
+/* Hlavní odkaz – zlatý */
+.link-main { background: linear-gradient(135deg, var(--gold-hi), var(--gold)); border-color: transparent; color: #1d1508; }
+.link-main:hover, .link-main:focus-visible { background: linear-gradient(135deg, #ebc583, var(--gold-hi)); border-color: transparent; }
+.link-main .ico { background: rgba(22,21,20,.16); color: #1d1508; }
+.link-main .txt span { color: #3a2a12; }
+.link-main .go { color: #1d1508; }
+
+.foot { margin-top: 32px; text-align: center; font-size: .8125rem; color: var(--muted); }
+.foot a { color: var(--gold-text); font-weight: 700; }
+.toast {
+  position: fixed; left: 50%; bottom: max(24px, env(safe-area-inset-bottom)); transform: translate(-50%, 20px);
+  background: var(--gold); color: #1d1508; font-weight: 700; font-size: .875rem;
+  padding: 10px 18px; border-radius: 999px; opacity: 0; pointer-events: none; transition: .25s;
+}
+.toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+/* Jemný nástup */
+.page > * { animation: up .6s both; }
+.links .link { animation: up .5s both; }
+.links .link:nth-child(2) { animation-delay: .05s } .links .link:nth-child(3) { animation-delay: .1s }
+.links .link:nth-child(4) { animation-delay: .15s } .links .link:nth-child(5) { animation-delay: .2s }
+.links .link:nth-child(6) { animation-delay: .25s } .links .link:nth-child(7) { animation-delay: .3s }
+@keyframes up { from { opacity: .001; transform: translateY(10px); } }
+@media (prefers-reduced-motion: reduce) { *, *::before { animation: none !important; transition: none !important; } }
+</style>
+</head>
+<body>
+<main class="page">
+  <div class="bar">
+    <a href="./" aria-label="YesChef – web"><img src="img/yeschef-napis.png" alt="YesChef" width="155" height="40"></a>
+    <button class="share" id="share" type="button">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><path d="M8.6 13.5l6.8 4M15.4 6.5l-6.8 4"/></svg>
+      Sdílet
+    </button>
+  </div>
+
+  <div class="avatar">
+    <img src="img/logo.png" alt="Logo YesChef" width="116" height="116">
+  </div>
+  <h1>YesChef</h1>
+  <p class="sub">Více než jídlo. Zážitek.</p>
+  <p class="bio">Catering šéfkuchaře Michaela Veselého. Svatby, firemní akce, oslavy a&nbsp;kuchařské tábory v&nbsp;ČR i&nbsp;v&nbsp;zahraničí.</p>
+  <span class="status"><i></i>Přijímáme nové poptávky</span>
+
+  <nav class="links" aria-label="Odkazy YesChef">
+    <a class="link link-main" href="poptavka.html">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 13.9V20h12v-6.1"/><path d="M6 14a4 4 0 1 1 .9-7.9A5 5 0 0 1 17 6.1 4 4 0 1 1 18 14z"/><path d="M6 17h12"/></svg></span>
+      <span class="txt"><strong>Poptat catering</strong><span>Menu na míru a&nbsp;cenová nabídka</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="link" href="./">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"/></svg></span>
+      <span class="txt"><strong>Web YesChef</strong><span>Služby, galerie, video a&nbsp;náš tým</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="link" href="mailto:yeschef.cz@gmail.com">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/></svg></span>
+      <span class="txt"><strong>E-mail</strong><span>yeschef.cz@gmail.com</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="link" href="https://www.instagram.com/yeschef_czech/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.9"/><circle cx="17.2" cy="6.8" r="1.2" fill="currentColor"/></svg></span>
+      <span class="txt"><strong>Instagram</strong><span>@yeschef_czech</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="link" href="https://www.facebook.com/YesChef.Czech/" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 21v-7.5h2.5l.4-3h-2.9V8.7c0-.9.3-1.5 1.5-1.5h1.5V4.5c-.3 0-1.2-.1-2.2-.1-2.2 0-3.7 1.3-3.7 3.8v2.3H8v3h2.6V21h2.9z"/></svg></span>
+      <span class="txt"><strong>Facebook</strong><span>YesChef Czech</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="link" href="https://www.youtube.com/@yeschefczech7193" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M21.6 7.2c-.2-.9-.9-1.6-1.8-1.8C18.2 5 12 5 12 5s-6.2 0-7.8.4c-.9.2-1.6.9-1.8 1.8C2 8.8 2 12 2 12s0 3.2.4 4.8c.2.9.9 1.6 1.8 1.8 1.6.4 7.8.4 7.8.4s6.2 0 7.8-.4c.9-.2 1.6-.9 1.8-1.8.4-1.6.4-4.8.4-4.8s0-3.2-.4-4.8zM10 15V9l5.2 3L10 15z"/></svg></span>
+      <span class="txt"><strong>YouTube</strong><span>Videa z&nbsp;kuchyně a&nbsp;akcí</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+    <a class="link" href="https://www.airbnb.cz/services/7136061" target="_blank" rel="noopener">
+      <span class="ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round" aria-hidden="true"><path d="M12 17.5c-1.8-2.2-3.2-4.4-3.2-6a3.2 3.2 0 0 1 6.4 0c0 1.6-1.4 3.8-3.2 6zm0 0c-2.7 3-5.6 3.4-6.9 1.9-1.3-1.5-.3-4 1.7-8.3C9.2 5.8 10.4 3.5 12 3.5s2.8 2.3 5.2 7.6c2 4.3 3 6.8 1.7 8.3-1.3 1.5-4.2 1.1-6.9-1.9z"/></svg></span>
+      <span class="txt"><strong>Airbnb</strong><span>Objednejte si nás přes Airbnb</span></span>
+      <svg class="go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  </nav>
+
+  <p class="foot">© <span id="rok">2026</span> YesChef · IČO 19955774<br>Web vytvořil <a href="https://dchweby.cz" target="_blank" rel="noopener">D.CH Weby od Davida</a></p>
+</main>
+<div class="toast" id="toast" role="status" aria-live="polite">Odkaz zkopírován</div>
+
+<script>
+document.getElementById('rok').textContent = new Date().getFullYear();
+// Tlačítko Sdílet: na mobilu otevře nabídku sdílení, na počítači zkopíruje odkaz
+document.getElementById('share').addEventListener('click', async () => {
+  const data = { title: 'YesChef', text: 'Catering YesChef – svatby, firemní akce a oslavy', url: location.href };
+  try {
+    if (navigator.share) { await navigator.share(data); return; }
+  } catch (e) { if (e && e.name === 'AbortError') return; }
+  try {
+    await navigator.clipboard.writeText(location.href);
+    const t = document.getElementById('toast');
+    t.classList.add('show'); setTimeout(() => t.classList.remove('show'), 2000);
+  } catch (e) { /* kopírování nejde – nic se nestane */ }
+});
+</script>
+</body>
+</html>
