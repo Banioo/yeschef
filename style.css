@@ -2,6 +2,9 @@
    Layout: hero přes celou šířku s fotkou, střídání tmavých pásů,
    zaoblená zlatá tlačítka se šipkou. Jeden tmavý vzhled. */
 :root {
+  /* Mezery podle 8pt systému (násobky 8, jemné věci 4) */
+  --gap: 24px;   /* mezi kartami */
+  --pad: 24px;   /* vnitřek karet */
   --night: #161514;      /* uhlová – nejtmavší pozadí (paleta) */
   --char: #262423;       /* tmavý grafit – sekce a kartičky (paleta) */
   --bronze: #8E6526;     /* bronz – stíny zlaté (paleta) */
@@ -105,7 +108,7 @@ p { margin: 0; }
 .hero-glow { position: absolute; inset: 0; width: 100%; height: 100%; z-index: -3; }
 .hero-photo {
   position: absolute; inset: 0; z-index: -2;
-  background: url("img/hero.jpg") center / cover no-repeat;
+  background: url("img/hlavicky/hero.jpg") center / cover no-repeat;
 }
 .hero-shade {
   position: absolute; inset: 0; z-index: -1;
@@ -199,12 +202,12 @@ p { margin: 0; }
 .section { padding-block: clamp(72px, 10vw, 120px); background: transparent; }
 .section-dark { background: rgba(38, 36, 35, .55); }
 .head { display: grid; gap: 16px; justify-items: start; max-width: 620px; }
-.head-center { justify-items: center; text-align: center; margin: 0 auto 44px; }
+.head-center { justify-items: center; text-align: center; margin: 0 auto 48px; }
 .head-row { display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 48px; }
 .head-note { color: var(--muted); max-width: 26em; }
 
 /* Karty služeb */
-.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); }
 .card {
   text-decoration: none; border-radius: var(--r); overflow: hidden;
   background: var(--char); border: 1px solid var(--line);
@@ -278,7 +281,7 @@ p { margin: 0; }
 .g4 { grid-column: span 2; }
 
 /* Kroky */
-.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; counter-reset: s; }
+.steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: var(--gap); counter-reset: s; }
 .steps li {
   background: var(--char); border-radius: var(--r); padding: 32px 28px;
   display: grid; gap: 12px; align-content: start; border: 1px solid var(--line);
@@ -427,7 +430,7 @@ p { margin: 0; }
 .small-note a { color: var(--gold-hi); }
 
 /* Kontakt */
-.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.contact-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: var(--gap); }
 .contact-card {
   display: grid; gap: 8px; align-content: start; min-width: 0;
   padding: 28px 28px; border-radius: var(--r);
@@ -635,7 +638,7 @@ h1, h2 { word-spacing: .04em; }
 
 /* Partneři: skupiny pod sebou, kartičky v rovných řadách se stejnou výškou */
 .partners { grid-template-columns: 1fr; gap: 48px; }
-.pgroup { grid-template-columns: repeat(3, 1fr); gap: 20px; align-items: stretch; }
+.pgroup { grid-template-columns: repeat(3, 1fr); gap: var(--gap); align-items: stretch; }
 .pgroup-head { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px 16px; }
 .pgroup-head p { margin-top: 0; }
 .pcard { display: flex; flex-direction: column; height: 100%; }
@@ -1145,7 +1148,7 @@ body::after {
 }
 
 /* ===== O nás: Náš tým ===== */
-.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; gap: 24px; }
+.team { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 300px)); justify-content: center; gap: var(--gap); }
 .member {
   display: grid; justify-items: center; text-align: center; gap: 8px; align-content: start;
   padding: 32px 24px; border-radius: var(--r);
@@ -1171,7 +1174,7 @@ body::after {
 @media (max-width: 640px) { .member-foto { width: 180px; height: 180px; } }
 
 /* Náš tým: fotky jako portrét (obdélník), protože fotky jsou do pasu */
-.team { grid-template-columns: repeat(auto-fit, minmax(200px, 240px)); gap: 20px; }
+.team { grid-template-columns: repeat(auto-fit, minmax(200px, 240px)); gap: var(--gap); }
 .member { padding: 12px 12px 24px; }
 .member-foto {
   width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: calc(var(--r) - 12px);
@@ -1196,3 +1199,168 @@ body::after {
 .member-quote { font-size: 1.125rem; align-self: start; }
 .pcard-logo img[src$="airbnb.webp"] { height: 40px; }
 .card-img[style*="svatby.jpg"]::after { background-position: center 35%; } /* svatební fotka je na výšku – ukázat oblouk i novomanžele */
+
+/* ===== Ceník (stránka Služby) ===== */
+.price-grid { display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: var(--gap); align-items: stretch; }
+.price-card {
+  position: relative; display: flex; flex-direction: column; gap: 8px;
+  padding: var(--pad); border-radius: var(--r);
+  background: rgba(38,36,35,.82); border: 1px solid rgba(243,237,227,.1);
+}
+.price-card h3 { margin: 0; font-size: 1.25rem; }
+.price-note { margin: 0 0 16px; color: var(--muted); font-size: .875rem; }
+.price-card-hi { border-color: rgba(198,149,61,.65); background: linear-gradient(180deg, rgba(198,149,61,.14), rgba(38,36,35,.9) 55%); }
+.price-tag {
+  position: absolute; top: -12px; left: 26px; padding: 4px 12px; border-radius: 999px;
+  background: var(--gold); color: #1d1508; font-size: .75rem; font-weight: 700; letter-spacing: .02em;
+}
+.price-list { margin: 0; display: grid; }
+.price-list > div {
+  display: flex; justify-content: space-between; align-items: baseline; gap: 16px;
+  padding: 12px 0; border-top: 1px dashed rgba(243,237,227,.14);
+}
+.price-list dt { min-width: 0; }
+.price-list dd { margin: 0; text-align: right; font-weight: 800; color: var(--gold-hi); white-space: nowrap; font-variant-numeric: tabular-nums; }
+.price-list dd small { display: block; font-weight: 600; font-size: .75rem; color: var(--muted); }
+.price-travel {
+  margin-top: 20px; display: flex; align-items: center; gap: 16px;
+  padding: 16px var(--pad); border-radius: var(--r); border: 1px solid rgba(243,237,227,.1); background: rgba(38,36,35,.6);
+}
+.price-travel p { margin: 0; color: var(--muted); }
+.price-travel strong { color: var(--cream, #EFE6D3); margin-right: 8px; }
+.price-travel-ico { flex: none; width: 44px; height: 44px; border-radius: 12px; display: grid; place-items: center; background: rgba(198,149,61,.14); color: var(--gold-hi); }
+.price-travel-ico svg { width: 22px; height: 22px; }
+@media (max-width: 1000px) { .price-grid { grid-template-columns: 1fr; max-width: 520px; margin: 0 auto; } .price-travel { max-width: 520px; margin-left: auto; margin-right: auto; } .price-card-hi { margin-top: 8px; } }
+
+/* ===== Kalkulačka ceny (stránka Služby) ===== */
+.calc { margin-top: 56px; padding: clamp(24px, 4vw, 40px); border-radius: calc(var(--r) + 4px);
+  background: rgba(22,21,20,.72); border: 1px solid rgba(198,149,61,.35); }
+.calc-head { display: grid; gap: 8px; margin-bottom: 28px; max-width: 640px; }
+.calc-head h3 { margin: 0; font-size: clamp(1.5rem, 3vw, 2rem); }
+.calc-head p:not(.kicker) { margin: 0; color: var(--muted); }
+.calc-body { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+.calc-form { display: grid; gap: 16px; min-width: 0; }
+.calc-box { margin: 0; padding: 20px var(--pad); border-radius: var(--r); border: 1px solid rgba(243,237,227,.1); background: rgba(38,36,35,.78); display: grid; gap: 4px; min-width: 0; }
+.calc-box legend { padding: 0 8px; margin-left: -8px; font-weight: 800; font-size: 1.05rem; color: var(--gold-hi); }
+.calc-mode { display: grid; gap: 4px; }
+.calc-mode[hidden], .calc-result [hidden], .calc-deposit[hidden], .calc-tip[hidden] { display: none; }
+.calc-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 8px 0; border-top: 1px dashed rgba(243,237,227,.12); }
+.calc-row:first-child { border-top: 0; }
+.calc-row label, .calc-check span { min-width: 0; }
+.calc-row small, .calc-check small { display: block; color: var(--muted); font-size: .78rem; font-weight: 500; }
+.calc-num { width: 92px; flex: none; padding: 12px; border-radius: 12px; font: 700 1rem var(--font, inherit); text-align: center;
+  color: var(--cream, #EFE6D3); background: rgba(22,21,20,.85); border: 1px solid rgba(243,237,227,.16); font-variant-numeric: tabular-nums; }
+.calc-num:focus { outline: 2px solid var(--gold); outline-offset: 1px; border-color: transparent; }
+.calc-check { display: flex; align-items: flex-start; gap: 12px; padding: 12px 0; cursor: pointer; border-top: 1px dashed rgba(243,237,227,.12); }
+.calc-check input { flex: none; width: 20px; height: 20px; margin: 2px 0 0; accent-color: var(--gold); cursor: pointer; }
+.calc-switch { display: inline-grid; grid-template-columns: 1fr 1fr; gap: 4px; padding: 4px; margin: 8px 0; border-radius: 999px; background: rgba(22,21,20,.85); border: 1px solid rgba(243,237,227,.12); justify-self: start; }
+.calc-switch label { cursor: pointer; position: relative; }
+.calc-switch input { position: absolute; opacity: 0; pointer-events: none; }
+.calc-switch span { display: block; padding: 8px 16px; border-radius: 999px; font-weight: 700; font-size: .875rem; color: var(--muted); transition: background .2s, color .2s; text-align: center; }
+.calc-switch input:checked + span { background: var(--gold); color: #1d1508; }
+.calc-switch input:focus-visible + span { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.calc-result { position: sticky; top: 100px; display: grid; gap: 12px; padding: 24px; border-radius: var(--r);
+  background: linear-gradient(180deg, rgba(198,149,61,.16), rgba(38,36,35,.92) 60%); border: 1px solid rgba(198,149,61,.55); min-width: 0; }
+.calc-result-label { margin: 0; font-size: .75rem; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold-text); }
+.calc-lines { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; font-size: .9rem; }
+.calc-lines li { display: flex; justify-content: space-between; gap: 12px; color: #D6CFC3; }
+.calc-lines li b { white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--cream, #EFE6D3); }
+.calc-lines li.calc-empty { color: var(--muted); }
+.calc-total { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding-top: 12px; border-top: 1px solid rgba(198,149,61,.4); }
+.calc-total span { font-weight: 700; }
+.calc-total strong { font-size: clamp(1.6rem, 3vw, 2rem); font-weight: 800; color: var(--gold-hi); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.calc-deposit { margin: 0; font-size: .875rem; color: #D6CFC3; }
+.calc-tip { margin: 0; padding: 8px 12px; border-radius: 12px; font-size: .85rem; background: rgba(198,149,61,.14); color: var(--gold-hi); }
+.calc-small { margin: 0; font-size: .78rem; color: var(--muted); }
+.calc-result .pill { justify-self: start; }
+@media (max-width: 1000px) {
+  .calc-body { grid-template-columns: 1fr; }
+  .calc-result { position: static; }
+}
+@media (max-width: 420px) { .calc-num { width: 76px; } .calc-box { padding: 16px; } }
+
+/* Ceník jídla */
+.price-sub { margin: 0 0 20px; font-size: 1.25rem; color: var(--gold-hi); text-align: center; }
+.price-sub:not(:first-of-type) { margin-top: 44px; }
+.food-grid { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 16px; }
+.food-card { padding: var(--pad) 20px; }
+.food-card h3 { font-size: 1.1rem; }
+.food-card .price-list dt small { display: block; font-size: .72rem; color: var(--muted); }
+.food-card .price-list > div:last-child dt { font-weight: 700; }
+.price-rules { margin: 20px auto 0; padding: 0; list-style: none; display: grid; gap: 8px; max-width: 760px; color: var(--muted); font-size: .9rem; }
+.price-rules li { position: relative; padding-left: 24px; }
+.price-rules li::before { content: ""; position: absolute; left: 4px; top: .55em; width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold); }
+.calc-select { flex: none; max-width: 60%; padding: 12px; border-radius: 12px; font: 600 .95rem var(--font, inherit);
+  color: var(--cream, #EFE6D3); background: rgba(22,21,20,.85); border: 1px solid rgba(243,237,227,.16); }
+.calc-select:focus { outline: 2px solid var(--gold); outline-offset: 1px; }
+.calc-food[hidden] { display: none; }
+@media (max-width: 1200px) { .food-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 1000px) { .food-grid { grid-template-columns: 1fr 1fr; max-width: 640px; } }
+@media (max-width: 560px) { .food-grid { grid-template-columns: 1fr; max-width: 520px; } }
+/* Pronájem: jen jedna karta – na střed, doprava pod ní ve stejné šířce */
+.price-grid-one { grid-template-columns: minmax(0, 1fr); max-width: 640px; margin: 0 auto; }
+.price-grid-one ~ .price-travel { max-width: 640px; margin-left: auto; margin-right: auto; }
+/* Karty personálu bez cen – ceny jsou jen v kalkulačce */
+.price-items { list-style: none; margin: 0; padding: 0; display: grid; }
+.price-items li { position: relative; padding: 12px 0 12px 24px; border-top: 1px dashed rgba(243,237,227,.14); }
+.price-items li::before { content: ""; position: absolute; left: 4px; top: 1.15em; width: 7px; height: 7px; transform: rotate(45deg); background: var(--gold); }
+.price-calc-link { margin-top: auto; padding-top: 16px; display: inline-flex; align-items: center; gap: 8px; align-self: flex-start;
+  font-weight: 700; font-size: .9rem; color: var(--gold-hi); text-decoration: none; }
+.price-calc-link .arrow { width: 28px; height: 28px; }
+.price-calc-link:hover { color: var(--cream, #EFE6D3); }
+
+/* Mobil: menší mezery, ale pořád v systému (násobky 4/8) */
+@media (max-width: 640px) { :root { --gap: 16px; --pad: 20px; } }
+
+/* ===== Kalkulačka – komponenty a jejich stavy (varianty) ===== */
+/* Číslo s tlačítky − / + */
+.calc-step { flex: none; display: inline-flex; align-items: center; gap: 4px; padding: 4px; border-radius: 16px;
+  background: rgba(22,21,20,.85); border: 1px solid rgba(243,237,227,.16); transition: border-color .2s; }
+.calc-step:focus-within { border-color: var(--gold); }
+.calc-step .calc-num { width: 56px; padding: 8px 0; border: 0; background: transparent; border-radius: 8px; -moz-appearance: textfield; }
+.calc-step .calc-num:focus { outline: none; }
+.calc-step .calc-num::-webkit-inner-spin-button, .calc-step .calc-num::-webkit-outer-spin-button { -webkit-appearance: none; margin: 0; }
+.calc-step-btn { width: 40px; height: 40px; border-radius: 12px; border: 0; cursor: pointer;
+  display: grid; place-items: center; font: 700 1.25rem/1 var(--font, inherit);
+  background: rgba(198,149,61,.14); color: var(--gold-hi); transition: background .15s, color .15s, transform .1s; }
+.calc-step-btn:hover { background: rgba(198,149,61,.28); }                 /* najetí */
+.calc-step-btn:active { transform: scale(.92); background: var(--gold); color: #1d1508; } /* stisk */
+.calc-step-btn:focus-visible { outline: 2px solid var(--gold-hi); outline-offset: 2px; }
+.calc-step-btn:disabled { opacity: .35; cursor: not-allowed; background: rgba(243,237,227,.06); color: var(--muted); transform: none; } /* vypnuté */
+
+/* Zaškrtávací řádky – vybraná položka se zvýrazní */
+.calc-check { margin: 0 -12px; padding-left: 12px; padding-right: 12px; border-radius: 12px; transition: background .15s; }
+.calc-check:hover { background: rgba(243,237,227,.04); }
+.calc-check:has(input:checked) { background: rgba(198,149,61,.12); border-top-color: transparent; }
+.calc-check:has(input:checked) + .calc-check, .calc-check:has(input:checked) + .calc-row { border-top-color: transparent; }
+.calc-check:has(input:focus-visible) { outline: 2px solid var(--gold-hi); outline-offset: -2px; }
+
+/* Výběr menu – stejná výška jako čísla */
+.calc-select { min-height: 50px; cursor: pointer; }
+.calc-select:hover { border-color: rgba(198,149,61,.5); }
+
+/* Souhrn: prázdný stav a celkem */
+.calc-lines li { padding-bottom: 8px; border-bottom: 1px dashed rgba(243,237,227,.1); }
+.calc-lines li:last-child, .calc-lines li.calc-empty { border-bottom: 0; padding-bottom: 0; }
+
+@media (max-width: 420px) {
+  .calc-step .calc-num { width: 44px; }
+  .calc-step-btn { width: 36px; height: 36px; }
+}
+.calc-box, .calc-mode, .calc-food { grid-template-columns: minmax(0, 1fr); }
+.calc-food { display: grid; gap: 4px; }
+.calc-select { width: 100%; max-width: 230px; min-width: 0; flex: 0 1 230px; }
+.calc { margin-top: 0; } /* ceník je jen v kalkulačce */
+/* Upozornění: kalkulačka je jen hrubý odhad */
+.calc-warn { margin: 0; padding: 12px; border-radius: 12px; font-size: .85rem; line-height: 1.5;
+  background: rgba(243,237,227,.06); border: 1px dashed rgba(198,149,61,.5); color: #D6CFC3; }
+.calc-warn strong { color: var(--gold-hi); }
+/* Upozornění: kalkulačka je jen hrubý odhad */
+.calc-warn { margin: 0; padding: 12px; border-radius: 12px; font-size: .85rem; line-height: 1.5;
+  background: rgba(243,237,227,.06); border: 1px dashed rgba(198,149,61,.5); color: #D6CFC3; }
+.calc-warn strong { color: var(--gold-hi); }
+
+/* Alergeny – ikonky, aby bylo hned vidět, o co jde */
+.chip .al-ico { width: 24px; height: 24px; flex: none; display: grid; place-items: center; color: var(--gold-hi); }
+.chip .al-ico svg { width: 22px; height: 22px; }
+.chip input:checked + span .al-ico { color: var(--night); }
