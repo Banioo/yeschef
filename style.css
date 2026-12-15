@@ -1436,3 +1436,23 @@ a.contact-card:hover .contact-ico { background: var(--gold); color: var(--night)
   .field input[type="date"].is-empty::before { content: attr(data-placeholder); color: #9A9388; }
   .field input[type="date"].is-empty:focus::before { content: ""; }
 }
+
+/* ===== Mobil: luxusnější pozadí a lépe čitelný text =====
+   Na počítači dodávají teplo zlatá světla (animace). Na mobilu jsou vypnutá,
+   takže tady je nahrazuje lehký statický zlatý nádech + tmavší, teplejší textura. */
+@media (max-width: 1000px), (pointer: coarse) {
+  :root { --muted: #CBC2B4; }
+  .bg-texture::after {
+    content: ""; position: absolute; inset: 0; pointer-events: none;
+    background:
+      radial-gradient(90% 520px at 100% 260px, rgba(198,149,61,.26), transparent 70%),
+      radial-gradient(80% 560px at 0% 1100px, rgba(198,149,61,.16), transparent 70%),
+      linear-gradient(rgba(24,19,14,.62), rgba(24,19,14,.62));
+    background-size: 100% 1600px, 100% 1600px, 100% 100%;
+    background-repeat: repeat-y, repeat-y, no-repeat;
+  }
+  .section-dark { background: rgba(22, 21, 20, .45); }
+  .card-body p, .wcard p, .contact-card p, .pcard-desc, .steps p, .ac-text, .cred p, .press p,
+  .stats span, .foot-bottom, .foot-pages a, .small-note { font-size: .9375rem; }
+  .foot { background: rgba(18, 16, 14, .88); }
+}
